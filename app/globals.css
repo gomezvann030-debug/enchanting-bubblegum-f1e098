@@ -1,0 +1,377 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@theme inline {
+  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-vibes), 'Segoe Script', cursive;
+  --font-hand: var(--font-patrick), 'Comic Sans MS', cursive;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--card);
+  --color-popover-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--wine);
+  --color-border: var(--border);
+  --color-input: var(--border);
+  --color-ring: var(--accent);
+
+  --color-navy: var(--primary);
+  --color-pastel: var(--secondary);
+  --color-gold: var(--accent);
+  --color-wine: var(--wine);
+
+  --radius-sm: calc(var(--radius) * 0.5);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.4);
+}
+
+:root {
+  color-scheme: light;
+  --background: #fff7f8;
+  --foreground: #39161f;
+  --card: #fffdfb;
+  --card-foreground: #39161f;
+  --primary: #079f9a;
+  --primary-foreground: #fffdfb;
+  --secondary: #5ee3dc;
+  --secondary-foreground: #083b3a;
+  --muted: #ffd7e2;
+  --muted-foreground: #8a3c52;
+  --accent: #ffd21c;
+  --accent-foreground: #741426;
+  --wine: #e71d45;
+  --border: #f5afc2;
+  --radius: 1rem;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    overflow-x: hidden;
+  }
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* ---------- Textures ---------- */
+.paper-texture {
+  background-image: radial-gradient(
+      circle at 20% 30%,
+      rgba(255, 255, 255, 0.7) 0%,
+      transparent 55%
+    ),
+    radial-gradient(circle at 80% 70%, rgba(94, 227, 220, 0.27) 0%, transparent 50%),
+    radial-gradient(circle at 12% 78%, rgba(255, 80, 132, 0.2) 0%, transparent 34%),
+    repeating-linear-gradient(
+      45deg,
+      rgba(34, 34, 34, 0.012) 0px,
+      rgba(34, 34, 34, 0.012) 1px,
+      transparent 1px,
+      transparent 4px
+    );
+}
+
+.satin {
+  background-image: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.65) 0%,
+    rgba(255, 255, 255, 0) 40%,
+    rgba(255, 255, 255, 0.35) 60%,
+    rgba(255, 255, 255, 0) 100%
+  );
+}
+
+.glass {
+  background-color: color-mix(in srgb, var(--card) 72%, transparent);
+  backdrop-filter: blur(10px) saturate(1.1);
+}
+
+/* ---------- Keyframes ---------- */
+@keyframes drift-up {
+  0% {
+    transform: translate3d(0, 12vh, 0) scale(0.85);
+    opacity: 0;
+  }
+  12% {
+    opacity: var(--peak-opacity, 0.75);
+  }
+  85% {
+    opacity: var(--peak-opacity, 0.75);
+  }
+  100% {
+    transform: translate3d(var(--drift-x, 20px), -115vh, 0) scale(1.05);
+    opacity: 0;
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pop-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.82) rotate(var(--tilt, 0deg));
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.04) rotate(var(--tilt, 0deg));
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(var(--tilt, 0deg));
+  }
+}
+
+@keyframes fall-down {
+  0% {
+    transform: translate3d(0, -12vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(var(--drift-x, 30px), 112vh, 0) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes spin-disc {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes sway {
+  0%,
+  100% {
+    transform: rotate(var(--tilt, 0deg));
+  }
+  50% {
+    transform: rotate(calc(var(--tilt, 0deg) + 1.6deg));
+  }
+}
+
+@keyframes eject {
+  0% {
+    transform: translateY(-38px) scale(0.9);
+    opacity: 0;
+    filter: brightness(2.4) saturate(0.2);
+  }
+  45% {
+    opacity: 1;
+    filter: brightness(1.7) saturate(0.5);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+    filter: brightness(1) saturate(1);
+  }
+}
+
+@keyframes camera-flash {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.25);
+  }
+  18% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.65);
+  }
+}
+
+@keyframes shine-sweep {
+  0% {
+    transform: translateX(-130%);
+  }
+  100% {
+    transform: translateX(130%);
+  }
+}
+
+@keyframes soft-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.06);
+  }
+}
+
+@keyframes jitter {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate(-3px, 2px) rotate(-3deg);
+  }
+  75% {
+    transform: translate(3px, -2px) rotate(3deg);
+  }
+}
+
+@keyframes star-burst {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 4px rgba(255, 210, 28, 0.75));
+    transform: rotate(-8deg) scale(0.92);
+  }
+  50% {
+    filter: drop-shadow(0 0 16px rgba(255, 210, 28, 1));
+    transform: rotate(8deg) scale(1.18);
+  }
+}
+
+@keyframes curtain-drop {
+  from {
+    clip-path: inset(0 0 100% 0 round 2rem);
+    opacity: 0.25;
+    transform: translateY(-80px) scaleY(0.82);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 2rem);
+    opacity: 1;
+    transform: translateY(0) scaleY(1);
+  }
+}
+
+/* ---------- Utility animations ---------- */
+.anim-rise {
+  animation: rise-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.anim-pop {
+  animation: pop-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.anim-eject {
+  animation: eject 1.15s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.anim-sway {
+  animation: sway 5s ease-in-out infinite;
+}
+.anim-pulse-soft {
+  animation: soft-pulse 2.4s ease-in-out infinite;
+}
+.anim-spin-disc {
+  animation: spin-disc 3.4s linear infinite;
+}
+.anim-jitter {
+  animation: jitter 0.35s ease-in-out;
+}
+.anim-star {
+  animation: star-burst 1.5s ease-in-out infinite;
+}
+.anim-curtain {
+  transform-origin: top center;
+  animation: curtain-drop 1.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.camera-flash {
+  position: absolute;
+  left: 50%;
+  top: 38%;
+  z-index: 20;
+  width: 15rem;
+  height: 15rem;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 1) 0%,
+    rgba(255, 210, 28, 0.78) 24%,
+    rgba(255, 255, 255, 0.42) 48%,
+    transparent 72%
+  );
+  pointer-events: none;
+  animation: camera-flash 0.58s ease-out both;
+}
+
+.shine::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    100deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.55) 50%,
+    transparent 70%
+  );
+  animation: shine-sweep 3.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* ---------- 3D helpers ---------- */
+.scene {
+  perspective: 1400px;
+}
+.flip-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.flip-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+.flip-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.flip-face-back {
+  transform: rotateY(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
